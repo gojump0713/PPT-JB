@@ -138,12 +138,14 @@
   /* 뉴스 플레이어 */
   const news = $('#news'), nv = $('#newsVideo');
   let clipNow = null, subsOn = true;
-  CFG.news.forEach(c => { const v = document.createElement('video'); v.preload = 'metadata'; v.src = CFG.newsPath(c.id); v.onloadedmetadata = () => { c.ok = true; if (c.slide === cur) render(); }; v.onerror = () => { c.ok = false; }; });
+  CFG.news.forEach(c => { const v = document.createElement('video'); v.preload = 'metadata'; v.src = CFG.newsPath(c.id); v.onloadedmetadata = () => { c.ok = true; if (c.slide === cur) render(); }; v.onerror = () => { c.ok = false; if (c.yt && /^https?:$/.test(location.protocol)) { c.ok = true; c.mode = 'yt'; if (c.slide === cur) render(); } }; });
   let newsAuto = false;
   function openNews(auto) {
     newsAuto = !!auto;
     const c = CFG.news.find(x => x.slide === cur && x.ok); if (!c) return toast('이 장에는 재생할 뉴스 클립이 없습니다');
-    clipNow = c; nv.innerHTML = ''; nv.src = CFG.newsPath(c.id);
+    clipNow = c;
+    if (c.mode === 'yt') return openYT(c);
+    nv.style.display = ''; nv.innerHTML = ''; nv.src = CFG.newsPath(c.id);
     [...nv.textTracks].forEach(t => t.mode = 'disabled');
     const vtt = (window.DECK_SUBS || {})[c.id];
     if (vtt && !c.noSub) {
@@ -158,10 +160,38 @@
     nv.play().catch(() => {});
     $$('#bg video').forEach(v => v.pause());
   }
-  const clipDone = () => { if (!clipNow) return; nv.pause(); setTimeout(() => { if (news.classList.contains('on')) closeNews(); }, 600); };
+  /* 웹 버전: 로컬 클립이 없으면 YouTube 원본을 같은 구간으로 재생 (자막은 화면 위에 덧씌움) */
+  let ytFrame = null, ytTimer = null, ytCues = [], ytPaused = false;
+  const ytSub = document.createElement('div'); ytSub.id = 'ytSub'; news.appendChild(ytSub);
+  const ytCmd = (func, args = []) => { try { ytFrame && ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (e) {} };
+  function parseVtt(v) {
+    const ts = x => { const p = x.trim().split(':').map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
+    const out = []; (v || '').split(/\n\s*\n/).forEach(b => { const L = b.split('\n'); const i = L.findIndex(l => l.includes('-->')); if (i < 0) return; const [a, z] = L[i].split('-->'); out.push({ s: ts(a), e: ts(z.trim().split(' ')[0]), t: L.slice(i + 1).join('<br>') }); }); return out;
+  }
+  function openYT(c) {
+    nv.pause(); nv.removeAttribute('src'); nv.load(); nv.style.display = 'none';
+    ytCues = c.noSub ? [] : parseVtt((window.DECK_SUBS || {})[c.id]); ytSub.innerHTML = ''; ytPaused = false;
+    ytFrame = document.createElement('iframe'); ytFrame.id = 'ytFrame';
+    ytFrame.allow = 'autoplay; encrypted-media; picture-in-picture'; ytFrame.setAttribute('frameborder', '0');
+    ytFrame.src = `https://www.youtube.com/embed/${c.yt}?autoplay=1&start=${c.start || 0}&end=${c.end}&rel=0&playsinline=1&controls=0&disablekb=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    ytFrame.onload = () => { try { ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); } catch (e) {} };
+    news.insertBefore(ytFrame, news.firstChild);
+    $('#newsCredit').textContent = '출처: ' + c.credit + ' (YouTube)';
+    news.classList.add('on'); $$('#bg video').forEach(v => v.pause());
+    clearTimeout(ytTimer); ytTimer = setTimeout(() => clipDone(), ((c.end || 30) - (c.start || 0) + 12) * 1000); // 안전장치
+  }
+  addEventListener('message', e => {
+    if (!ytFrame || e.source !== ytFrame.contentWindow) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    const info = d && d.info; if (!info) return;
+    if (typeof info.currentTime === 'number') { const t = info.currentTime, q = ytCues.find(x => t >= x.s && t < x.e); ytSub.innerHTML = q && subsOn ? `<span>${q.t}</span>` : ''; if (clipNow && clipNow.end && t >= clipNow.end - 0.2) clipDone(); }
+    if (info.playerState === 0) clipDone();
+  });
+  function closeYT() { clearTimeout(ytTimer); if (ytFrame) { ytFrame.remove(); ytFrame = null; } ytSub.innerHTML = ''; nv.style.display = ''; }
+  const clipDone = () => { if (!clipNow) return; nv.pause(); if (ytFrame) ytCmd('pauseVideo'); setTimeout(() => { if (news.classList.contains('on')) closeNews(); }, 600); };
   nv.ontimeupdate = () => { if (clipNow && clipNow.end && nv.currentTime >= clipNow.end && !nv.paused) clipDone(); };
   nv.onended = clipDone;
-  function closeNews() { nv.pause(); news.classList.remove('on'); clipNow = null; if (front.classList.contains('on')) front.play().catch(() => {}); if (step < maxStep[cur]) startAuto(); }
+  function closeNews() { closeYT(); nv.pause(); news.classList.remove('on'); clipNow = null; if (front.classList.contains('on')) front.play().catch(() => {}); if (step < maxStep[cur]) startAuto(); }
   $('#newsBtn').onclick = e => { e.stopPropagation(); stopAuto(); openNews(); };
 
   function closeAll() { toc.classList.remove('on'); $('#help').classList.remove('on'); if (news.classList.contains('on')) closeNews(); }
@@ -175,6 +205,7 @@
     // 뉴스 재생 중
     if (news.classList.contains('on')) {
       if (k === 'Escape') closeNews();
+      else if (ytFrame) { if (k === ' ' || k === 'k') { e.preventDefault(); ytPaused = !ytPaused; ytCmd(ytPaused ? 'pauseVideo' : 'playVideo'); } else if (k === 'c' || k === 'C') { subsOn = !subsOn; if (!subsOn) ytSub.innerHTML = ''; toast(ytCues.length ? (subsOn ? '자막 켬' : '자막 끔') : '이 클립은 화면에 자막이 포함되어 있습니다'); } }
       else if (k === ' ' || k === 'k') { e.preventDefault(); nv.paused ? nv.play() : nv.pause(); }
       else if (k === 'ArrowRight') nv.currentTime += 5;
       else if (k === 'ArrowLeft') nv.currentTime = Math.max(0, nv.currentTime - 5);
