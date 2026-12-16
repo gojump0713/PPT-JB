@@ -2,6 +2,10 @@
 
 전남광주통합특별시교육청 직원 대상 VDI 발표용 인터랙티브 HTML 자료 (틸론 전략개발본부)
 
+## 웹에서 보기
+
+https://gojump0713.github.io/PPT-JB/
+
 ## 실행
 
 - `index.html`을 Chrome 또는 Edge로 열면 됩니다. 서버 없이 오프라인에서 동작합니다.
