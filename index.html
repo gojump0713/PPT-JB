@@ -128,24 +128,62 @@
     </div>
   </section>
 
-  <!-- 4. 대학 해킹 사태 -->
-  <section class="slide" data-sec="문제 제기" data-title="통합 시스템일수록 사고는 크다: 대학 해킹 사태" data-src="YTN(2024.8), TV조선(2024), KBS(2025.6.13), YTN 사이언스(2026.10), 연합뉴스TV(2026.10), 세계일보(2026.11.19)">
-    <h1 class="head">통합 시스템일수록 사고는 크다: 대학 해킹 사태</h1>
-    <p class="sub">데이터를 모은 곳이 가장 큰 표적이 된다</p>
-    <div class="body" style="top:330px">
-      <div class="timeline grid g5">
-        <div class="tl warn" data-step="1"><div class="when">2024. 7</div><div class="what"><b>국립대</b> 통합정보시스템 해킹<br><span style="font-size:40px;font-weight:900;color:#fff">32만 명</span></div></div>
-        <div class="tl warn" data-step="1"><div class="when">2024</div><div class="what"><b>사립대</b> 졸업생 정보 유출<br><span style="font-size:40px;font-weight:900;color:#fff">8만 명</span><br>주민번호·연락처·주소</div></div>
-        <div class="tl warn" data-step="2"><div class="when">2025. 6</div><div class="what">두 대학 과징금<br><span style="font-size:40px;font-weight:900;color:#fff">9억여 원</span><br>“구축부터 취약, 사후관리 소홀”</div></div>
-        <div class="tl warn" data-step="3"><div class="when">2026. 10</div><div class="what"><b>국립대</b> 6년간 <b>28차례</b> 해킹 · 1,132명<br><b>사이버대</b> 재학생·교직원 정보 유출</div></div>
-        <div class="tl warn" data-step="3"><div class="when">2026. 11</div><div class="what"><b>대학</b> 온라인강의 서비스<br><span style="font-size:40px;font-weight:900;color:#fff">18만여 건</span><br>주민번호 2.5만여 건</div></div>
+  <!-- 4. 대학 보안사고 현황 (뉴스 N12 이후) -->
+  <section class="slide" data-sec="문제 제기" data-title="대학 보안사고 현황: 3년 41건, 8월 이후 22건" data-src="데일리시큐·보안뉴스·지디넷코리아 등 보도, 대학 공지, 교육부 자료(2026.11.19 확인) · 보도·공지 기준 집계로 '확정 해킹 건수'가 아님">
+    <h1 class="head">3년 41건, <span style="color:#FF8A7A">8월 이후 22건</span></h1>
+    <p class="sub">2023.11~2026.11.19 보도·공식자료로 정리한 국내 대학 보안사고·개인정보 유출 사례</p>
+    <div class="body" style="top:300px">
+      <div class="grid g3" data-step="1">
+        <div class="glass card stat"><div class="big"><span class="count" data-to="41">0</span><small>건</small></div><div class="unit">3년 누적 사례<br>2023.11 ~ 2026.11.19</div></div>
+        <div class="glass card stat"><div class="big" style="color:#FFC56B"><span class="count" data-to="22">0</span><small>건</small></div><div class="unit">2026년 8월 이후<br>전체의 54%</div></div>
+        <div class="glass card stat" style="border-color:rgba(255,107,91,.6);background:rgba(120,20,20,.35)"><div class="big" style="color:#FF8A7A"><span class="count" data-to="18">0</span><small>건</small></div><div class="unit">11월 12~19일<br>단 8일 동안</div></div>
       </div>
-      <div class="grid g3" style="margin-top:56px" data-step="4">
-        <div class="glass card center"><svg class="ico"><use href="#i-lock"/></svg><h3 style="margin:0">접근 통제</h3><p>누가 · 어디서</p></div>
-        <div class="glass card center"><svg class="ico"><use href="#i-monitor"/></svg><h3 style="margin:0">단말에 데이터 없음</h3><p>잃어버려도 남는 것이 없다</p></div>
-        <div class="glass card center"><svg class="ico"><use href="#i-log"/></svg><h3 style="margin:0">모든 행위 기록</h3><p>사고 후 추적 가능</p></div>
+      <div class="grid g3" style="margin-top:34px">
+        <div class="glass card" data-step="2"><span class="tag">연도별 공지 건수</span>
+          <div class="vbars"><div><b>0</b><i style="height:2%"></i><em>2023.11~12</em></div><div><b>12</b><i style="height:50%"></i><em>2024</em></div><div><b>5</b><i style="height:21%"></i><em>2025</em></div><div><b style="color:#FF8A7A">24</b><i class="hot" style="height:100%"></i><em>2026(~11/19)</em></div></div></div>
+        <div class="glass card" data-step="3"><span class="tag">사고 유형 (41건)</span>
+          <div style="display:flex;align-items:center;gap:22px;margin-top:14px"><svg width="180" height="180" viewBox="0 0 180 180"><circle r="70" cx="90" cy="90" fill="none" stroke="#FF6B5B" stroke-width="26" stroke-dasharray="354.0 85.8" stroke-dashoffset="0.0" transform="rotate(-90 90 90)"/><circle r="70" cx="90" cy="90" fill="none" stroke="#FFB547" stroke-width="26" stroke-dasharray="32.2 407.6" stroke-dashoffset="-354.0" transform="rotate(-90 90 90)"/><circle r="70" cx="90" cy="90" fill="none" stroke="#B79CFF" stroke-width="26" stroke-dasharray="21.5 418.4" stroke-dashoffset="-386.2" transform="rotate(-90 90 90)"/><circle r="70" cx="90" cy="90" fill="none" stroke="#5BC8FF" stroke-width="26" stroke-dasharray="10.7 429.1" stroke-dashoffset="-407.6" transform="rotate(-90 90 90)"/><circle r="70" cx="90" cy="90" fill="none" stroke="#8A94A6" stroke-width="26" stroke-dasharray="21.5 418.4" stroke-dashoffset="-418.4" transform="rotate(-90 90 90)"/><text x="90" y="92" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">33</text><text x="90" y="118" text-anchor="middle" font-size="16" fill="#cfe0ff">외부 해킹</text></svg><ul class="leg"><li><i style="background:#FF6B5B"></i>외부 해킹(정황 포함) <b>33</b></li><li><i style="background:#FFB547"></i>설정 오류 <b>3</b></li><li><i style="background:#B79CFF"></i>내부 실수(메일 오발송) <b>2</b></li><li><i style="background:#5BC8FF"></i>위탁업체 취약점 <b>1</b></li><li><i style="background:#8A94A6"></i>원인 미공개 <b>2</b></li></ul></div></div>
+        <div class="glass card" data-step="4" style="border-color:var(--sky)"><span class="tag">교육부 · 대학 사이버 침해 탐지·신고</span>
+          <div style="margin-top:20px"><div class="hb"><em>2024</em><div class="trk"><div class="bar amber" data-w="76%">60,856</div></div></div><div class="hb"><em>2025</em><div class="trk"><div class="bar amber" data-w="100%">80,310</div></div></div><div class="hb"><em>2026 상반기</em><div class="trk"><div class="bar amber" data-w="69%">55,226</div></div></div></div>
+          <p style="margin-top:14px;font-size:22px;color:#FFC56B;font-weight:700">▲ 2025년 전년 대비 +32.0% · 전국 대학 380곳</p></div>
       </div>
-      <div class="banner" style="margin-top:28px" data-step="4">통합은 보안과 함께 설계해야 한다</div>
+    </div>
+  </section>
+
+  <!-- 5. 대학 보안사고 목록 -->
+  <section class="slide" data-sec="문제 제기" data-title="대학 보안사고 목록: 8월 이후 22건, 대학 22곳" data-src="대학 공지·언론 보도(2026.8~11.19). 시기는 공지·보도일, 규모는 공지·보도 수치로 단위가 달라 합산하지 않음 · '11월' 3곳은 11월 12~19일 중">
+    <h1 class="head">8월 이후 22건, <span style="color:#FF8A7A">대학 22곳</span></h1>
+    <p class="sub">2026년 8월~11월 19일 공지·보도된 사고 · 유출 확인과 정황·의심·선제 차단을 함께 표시</p>
+    <div class="body" style="top:270px">
+      <div class="grid g2" style="gap:24px">
+        <div class="glass card" style="padding:18px 22px" data-step="1"><table class="t inc"><tr><th>#</th><th>시기</th><th>대학</th><th>규모</th><th>사고 지점 · 주요 내용</th></tr><tr><td class="no">1</td><td>8.14</td><td class="u">서강대</td><td class="sz">약 18만 건</td><td>통합로그인 · 암호화 비밀번호 포함</td></tr><tr><td class="no">2</td><td>10.22</td><td class="u">연세대</td><td class="sz">약 1만 명(보도)</td><td>포털 · 연락처·최종 로그인 IP</td></tr><tr><td class="no">3</td><td>10월</td><td class="u">국립부경대</td><td class="sz">5,106명</td><td>등록금 수납 · 가상계좌 번호</td></tr><tr><td class="no">4</td><td>11.9</td><td class="u">부산외대</td><td class="sz">조사 중</td><td>업무용 PC · 악성코드 감염 의심</td></tr><tr><td class="no">5</td><td>11.12</td><td class="u">경일대</td><td class="sz">3,056건</td><td>교직원 전자문서 · 연락처·주소</td></tr><tr><td class="no">6</td><td>11.13</td><td class="u">인제대</td><td class="sz">24,011건</td><td>플립러닝 연계 서버 · 휴대전화</td></tr><tr><td class="no">7</td><td>11.14</td><td class="u">대구한의대</td><td class="sz">1,281건</td><td>연구행정 rERP · 직번·학번·성명</td></tr><tr><td class="no">8</td><td>11.14</td><td class="u">한경국립대</td><td class="sz">772건</td><td>연구행정 rERP · 웹 취약점 악용</td></tr><tr><td class="no">9</td><td>11.14</td><td class="u">부산대</td><td class="sz">500건</td><td>연구행정 rERP · 직원번호·학번</td></tr><tr><td class="no">10</td><td>11.15</td><td class="u">강원대</td><td class="sz">비공개</td><td>연구행정 rERP · 18개 항목</td></tr><tr><td class="no">11</td><td>11.16</td><td class="u">인천대</td><td class="sz">선제 차단</td><td>연구행정 · 유지보수 서버 의심</td></tr></table></div>
+        <div class="glass card" style="padding:18px 22px" data-step="2"><table class="t inc"><tr><th>#</th><th>시기</th><th>대학</th><th>규모</th><th>사고 지점 · 주요 내용</th></tr><tr><td class="no">12</td><td>11.16</td><td class="u">한성대</td><td class="sz">약 2만5천 건</td><td>웹메일 계정 · 암호화 비밀번호</td></tr><tr><td class="no">13</td><td>11.16</td><td class="u">서울시립대</td><td class="sz">15명</td><td>홈페이지 · 토큰값·세션값</td></tr><tr><td class="no">14</td><td>11.17</td><td class="u">영남대</td><td class="sz">조사 중</td><td>도서관·취업 · 학번·성명·이메일</td></tr><tr><td class="no">15</td><td>11.17</td><td class="u">국립한국해양대</td><td class="sz">1,359건</td><td>연구행정 rERP · 성명·생년월일</td></tr><tr><td class="no">16</td><td>11.17</td><td class="u">동의대</td><td class="sz">530명</td><td>연구비관리 · 직번·생년월일</td></tr><tr><td class="no">17</td><td>11.18</td><td class="u">한림대</td><td class="sz">947건</td><td>연구행정 · 위탁업체 서버 침입</td></tr><tr><td class="no">18</td><td>11.18</td><td class="u">배재대</td><td class="sz">미공개</td><td>LMS·학사 · 암호화 비밀번호</td></tr><tr><td class="no">19</td><td>11.19</td><td class="u">전주대</td><td class="sz">18만여 건</td><td>온라인 교양 · 주민번호 2만5천여</td></tr><tr><td class="no">20</td><td>11월</td><td class="u">숙명여대</td><td class="sz">재확인 필요</td><td>연구행정 rERP · 교번·학번·성명</td></tr><tr><td class="no">21</td><td>11월</td><td class="u">한국외대</td><td class="sz">미확인</td><td>연구행정 · 유출 정황, 시스템 중단</td></tr><tr><td class="no">22</td><td>11월</td><td class="u">한남대</td><td class="sz">미확인</td><td>연구행정 · 서비스 중단 공지</td></tr></table></div>
+      </div>
+      <div class="banner warn" style="margin-top:22px" data-step="3">특정 대학의 문제가 아니라, 어느 기관에서나 일어날 수 있는 일</div>
+    </div>
+  </section>
+
+  <!-- 6. 법적 의무와 비용 -->
+  <section class="slide" data-sec="문제 제기" data-title="법적 의무와 비용: 과징금 6.2억, 72시간 통지 의무" data-src="개인정보보호위원회 처분(전북대·이화여대·순천향대), 「개인정보의 안전성 확보조치 기준」 2025 개정, 개정 개인정보 보호법(2026.9.11 시행)">
+    <h1 class="head">과징금 6.2억, <span style="color:#FF8A7A">72시간 통지 의무</span></h1>
+    <p class="sub">사고 이후의 책임도 무거워졌다</p>
+    <div class="body" style="top:270px">
+      <div class="grid g3">
+        <div class="glass card" data-step="1"><span class="tag warn">① 과징금</span><h3 style="margin:14px 0 18px">대학 3곳의 처분 사례</h3>
+          <div class="hb"><em>전북대</em><div class="trk"><div class="bar red" data-w="100%">6.23억</div></div></div>
+          <div class="hb"><em>이화여대</em><div class="trk"><div class="bar red" data-w="55%">3.43억</div></div></div>
+          <div class="hb"><em>순천향대</em><div class="trk"><div class="bar red" data-w="31%">1.93억</div></div></div>
+          <p class="note" style="margin-top:14px">전북대(32만여 명 유출)·이화여대 취약점은 구축 당시(2010·2015년)부터 존재</p></div>
+        <div class="glass card" data-step="2"><span class="tag warn">② 접속기록 보관</span><h3 style="margin:14px 0 18px">기록 대상이 업체까지 확대</h3>
+          <div style="display:flex;align-items:center;gap:16px;margin:26px 0"><div class="pill">개인정보<br>취급자</div><div style="font-size:44px;color:var(--sky2)">→</div><div class="pill hot">시스템에 접속한<br>자 전원</div></div>
+          <p class="note">「개인정보의 안전성 확보조치 기준」 2025년 개정 · 최소 권한 · 접속 제한 · 접속기록 보관</p></div>
+        <div class="glass card" data-step="3"><span class="tag warn">③ 유출 통지</span><h3 style="margin:14px 0 8px">가능성 단계의 통지</h3>
+          <div class="big" style="color:#FF8A7A"><span class="count" data-to="72">0</span><small>시간</small></div>
+          <div class="flow3"><span>유출 가능성 인지</span><b>→</b><span>범위 판단</span><b>→</b><span>정보주체 통지</span></div>
+          <p class="note" style="margin-top:12px">개정 개인정보 보호법 2026.9.11 시행 · 대통령령이 정하는 경우</p></div>
+      </div>
+      <div class="banner warn" style="margin-top:28px" data-step="4">직원 개인의 주의가 아니라 <b>구조로 지켜야 하는 의무</b> — 기록이 흩어져 있으면 72시간 판단부터 막힌다</div>
+      <div class="banner" style="margin-top:14px;font-size:28px" data-step="5">구조로 지키는 방법: 데이터는 센터에, 단말엔 화면만, 모든 접속은 한곳에 기록 → VDI</div>
     </div>
   </section>
 
