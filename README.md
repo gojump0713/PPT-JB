@@ -65,6 +65,13 @@ assets/
 - 같은 폴더에 `N번호.vtt`(WebVTT)를 두면 자막이 표시되고, C 키로 켜고 끌 수 있습니다.
 - **뉴스 영상은 각 방송사 저작물이므로 공개 저장소에 올리지 마세요.** `.gitignore`가 `assets/news/`를 제외합니다.
 
+## 웹 버전(GitHub Pages)의 뉴스 클립
+
+- 웹에서 열 때 `assets/news/`에 영상 파일이 없으면, 같은 뉴스의 **YouTube 원본을 같은 구간(30초)으로** 자동 재생합니다.
+- 자막(.vtt)은 YouTube 화면 위에 덧씌워 표시되며 C 키로 켜고 끕니다.
+- YouTube ID는 `assets/js/config.js`의 `news[].yt`에 있습니다.
+- PC에서 `index.html`을 직접 열 때(file://)는 `assets/news/`의 로컬 영상 파일을 사용합니다.
+
 ## 공개 전 확인사항
 
 - 8번 장의 그룹사 사례(BNK·롯데·LG)는 내부 자료 기반이므로 외부 공개 전 고객사 공개 동의를 확인하세요.
