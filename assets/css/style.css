@@ -230,3 +230,8 @@ body.presenter #stage { display: none; }
 .flip .back h3 { font-size: 46px; font-weight: 900; margin: 18px 0 14px; color: #fff; }
 .flip .back p { font-size: 28px; line-height: 1.55; color: #E6EEFF; }
 .flip .back p.note { font-size: 20px; color: var(--muted); }
+
+#news #ytFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+#ytSub { position: absolute; left: 0; right: 0; top: 6%; text-align: center; pointer-events: none; z-index: 3; }
+#ytSub span { display: inline-block; font-size: clamp(22px, 2.6vw, 44px); font-weight: 700; line-height: 1.35; color: #fff; background: rgba(0,0,0,.72); padding: 6px 18px; border-radius: 6px; }
+#news .credit, #news .hint { z-index: 4; }
