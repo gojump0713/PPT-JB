@@ -174,7 +174,11 @@
     ytFrame = document.createElement('iframe'); ytFrame.id = 'ytFrame';
     ytFrame.allow = 'autoplay; encrypted-media; picture-in-picture'; ytFrame.setAttribute('frameborder', '0');
     ytFrame.src = `https://www.youtube.com/embed/${c.yt}?autoplay=1&start=${c.start || 0}&end=${c.end}&rel=0&playsinline=1&controls=0&disablekb=1&iv_load_policy=3&cc_load_policy=0&hl=ko&cc_lang_pref=ko&persist_hl=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-    ytFrame.onload = () => { try { ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); } catch (e) {} };
+    ytFrame.onload = () => {
+      try { ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); } catch (e) {}
+      // 유튜브 자체 자막 끄기(계정에서 '자막 항상 표시'여도) — 화면 자막은 우리 것만. 시작 직후 몇 차례 반복 전송
+      [500, 1500, 3000, 5000, 8000].forEach(t => setTimeout(() => { ytCmd('setOption', ['captions', 'track', {}]); ytCmd('unloadModule', ['captions']); }, t));
+    };
     news.insertBefore(ytFrame, news.firstChild);
     $('#newsCredit').textContent = '출처: ' + c.credit + ' (YouTube)';
     news.classList.add('on'); $$('#bg video').forEach(v => v.pause());
@@ -185,7 +189,6 @@
     let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     const info = d && d.info; if (!info) return;
     if (typeof info.currentTime === 'number') { const t = info.currentTime, q = ytCues.find(x => t >= x.s && t < x.e); ytSub.innerHTML = q && subsOn ? `<span>${q.t}</span>` : ''; if (clipNow && clipNow.end && t >= clipNow.end - 0.2) clipDone(); }
-    if (!ytFrame._capOff && (info.playerState === 1 || info.playerState === 3)) { ytFrame._capOff = 1; ytCmd('unloadModule', ['captions']); ytCmd('unloadModule', ['cc']); } // 유튜브 자체 자막 끄기(화면 자막은 우리 것만)
     if (info.playerState === 0) clipDone();
   });
   function closeYT() { clearTimeout(ytTimer); if (ytFrame) { ytFrame.remove(); ytFrame = null; } ytSub.innerHTML = ''; nv.style.display = ''; }
