@@ -94,6 +94,7 @@
     stopAuto(); if (CFG.autoStep === false || 'noauto' in slides[cur].dataset || step >= maxStep[cur]) return;
     autoT = setInterval(() => {
       if (news.classList.contains('on') || toc.classList.contains('on') || $('#black').classList.contains('on')) return;
+      if (slides[cur].querySelector(`[data-step="${step + 1}"][data-manual]`)) return stopAuto(); // 클릭으로만 여는 단계 앞에서 멈춤
       if (step < maxStep[cur]) { step++; render(); }
       if (step >= maxStep[cur]) stopAuto();
     }, AUTO_MS);
@@ -104,8 +105,8 @@
   }
   function go(i, st = 0) { stopAuto(); cur = Math.max(0, Math.min(slides.length - 1, i)); step = Math.max(0, Math.min(maxStep[cur], st)); $$('.tabs', slides[cur]).forEach(t => delete t.dataset.manual); render(); if (step === 0) enter(); }
   function next(force) {
-    if (!force && autoT) { stopAuto(); step = maxStep[cur]; return render(); }
-    if (!force && step < maxStep[cur]) { step++; return render(); }
+    if (!force && autoT) { stopAuto(); let t = step; while (t < maxStep[cur] && !slides[cur].querySelector(`[data-step="${t + 1}"][data-manual]`)) t++; step = t; return render(); }
+    if (!force && step < maxStep[cur]) { const wasManual = !!slides[cur].querySelector(`[data-step="${step + 1}"][data-manual]`); step++; render(); if (wasManual) startAuto(); return; }
     const s = seq(), k = s.indexOf(cur); const n = k < 0 ? s.find(x => x > cur) : s[k + 1];
     if (n != null) go(n, 0);
   }
