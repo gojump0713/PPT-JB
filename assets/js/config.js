@@ -1,5 +1,6 @@
 // 발표 설정 — 이 파일만 고치면 영상·뉴스 클립·모드를 바꿀 수 있습니다.
 window.DECK_CONFIG = {
+  manualSlides: [9, 16],  // 자동 진행하지 않고 클릭으로 넘길 장(오해 세 가지, 섬 학교~본청)
   autoStep: true,      // 장 안의 연출을 클릭 없이 자동 실행
   autoStepMs: 1000,    // 연출 간격(ms)
   autoNews: true,      // 뉴스가 있는 장에 들어오면 클립을 먼저 자동 재생
