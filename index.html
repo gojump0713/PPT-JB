@@ -116,22 +116,22 @@
   </section>
 
   <!-- 3. 흩어진 데이터 -->
-  <section class="slide" data-sec="문제 제기" data-title="흩어진 데이터는 지킬 수 없다" data-src="SBS Biz(2026.12.10), 세계일보(2026.11.19), 경기도교육청 안내(2026.11), 경향신문(2025.12.5), KBS(2026.10.6)">
-    <h1 class="head">흩어진 데이터는 지킬 수 없다</h1>
+  <section class="slide" data-sec="문제 제기" data-title="데이터는 ‘출구’에서 샌다" data-src="SBS Biz(2026.12.10), 세계일보(2026.11.19), 경기도교육청 안내(2026.11), 경향신문(2025.12.5), KBS(2026.10.6)">
+    <h1 class="head">데이터는 ‘출구’에서 샌다</h1>
     <div class="body">
       <div class="grid g3">
         <div class="glass card" data-step="1"><svg class="ico warn"><use href="#i-hack"/></svg><span class="tag warn">외부 해킹</span><h3>시스템이 뚫렸다</h3><ul><li>한 교과서 업체, 초등교사 정보 대규모 유출 · 과징금 17억 원대</li><li>한 교육청 통학차량 시스템, 학생·보호자 정보 1만여 건</li></ul></div>
         <div class="glass card" data-step="2"><svg class="ico warn"><use href="#i-file"/></svg><span class="tag warn">내부 실수</span><h3>파일이 그대로 나갔다</h3><ul><li>비식별 처리하지 않은 교원 정보 자료를 외부에 제출</li><li>교육용 계정 7만 4천 개 비밀번호 무단 변경</li></ul></div>
         <div class="glass card" data-step="3"><svg class="ico warn"><use href="#i-usb"/></svg><span class="tag warn">물리적 탈취</span><h3>USB를 들고 나갔다</h3><ul><li>학생들이 행정실에 침입해 USB·외장하드 탈취</li><li>교사·학생 민감정보 포함</li></ul></div>
       </div>
-      <div class="banner warn" style="margin-top:60px" data-step="4">공통 원인 — 데이터가 PC·USB·첨부파일로 흩어져 있었다</div>
+      <div class="banner warn" style="margin-top:60px" data-step="4">공통점 — 모두 PC·파일·계정이라는 출구로 빠져나갔다. 출구가 수만 개면 다 막을 수 없다</div>
     </div>
   </section>
 
   <!-- 4. 대학 보안사고 현황 (뉴스 N12 이후) -->
-  <section class="slide" data-sec="문제 제기" data-title="대학 보안사고 현황: 3년 41건, 8월 이후 22건" data-src="데일리시큐·보안뉴스·지디넷코리아 등 보도, 대학 공지, 교육부 자료(2026.11.19 확인) · 보도·공지 기준 집계로 '확정 해킹 건수'가 아님">
-    <h1 class="head">3년 41건, <span style="color:#FF8A7A">8월 이후 22건</span></h1>
-    <p class="sub">2023.11~2026.11.19 보도·공식자료로 정리한 국내 대학 보안사고·개인정보 유출 사례</p>
+  <section class="slide" data-sec="문제 제기" data-title="모으기만 하면, 더 큰 표적이 된다: 대학 3년 41건" data-src="데일리시큐·보안뉴스·지디넷코리아 등 보도, 대학 공지, 교육부 자료(2026.11.19 확인) · 보도·공지 기준 집계로 '확정 해킹 건수'가 아님">
+    <h1 class="head">모으기만 하면, <span style="color:#FF8A7A">더 큰 표적이 된다</span></h1>
+    <p class="sub">통합 시스템에 데이터를 모은 대학 — 보안사고 3년 41건, 8월 이후 22건 (2023.11~2026.11.19 보도·공식자료 기준)</p>
     <div class="body" style="top:300px">
       <div class="grid g3" data-step="1">
         <div class="glass card stat"><div class="big"><span class="count" data-to="41">0</span><small>건</small></div><div class="unit">3년 누적 사례<br>2023.11 ~ 2026.11.19</div></div>
@@ -183,7 +183,7 @@
           <p class="note" style="margin-top:12px">개정 개인정보 보호법 2026.9.11 시행 · 대통령령이 정하는 경우</p></div>
       </div>
       <div class="banner warn" style="margin-top:28px" data-step="4">직원 개인의 주의가 아니라 <b>구조로 지켜야 하는 의무</b> — 기록이 흩어져 있으면 72시간 판단부터 막힌다</div>
-      <div class="banner" style="margin-top:14px;font-size:28px" data-step="5">구조로 지키는 방법: 데이터는 센터에, 단말엔 좌표값만, 모든 접속은 한곳에 기록 → VDI</div>
+      <div class="banner" style="margin-top:14px;font-size:28px" data-step="5">모으고 · 출구를 닫고 · 기록하는 구조: 데이터는 센터에, 단말엔 좌표값만, 모든 접속은 한곳에 → VDI</div>
     </div>
   </section>
 
@@ -255,7 +255,7 @@
   </section>
 
   <!-- 7. 오해 세 가지 -->
-  <section class="slide" data-sec="VDI 이해" data-title="VDI에 대한 오해 세 가지" data-src="지디넷코리아(2025.3.28, 2026.11.5), 아이뉴스24(NIA 보고서 인용)">
+  <section class="slide" data-noauto data-sec="VDI 이해" data-title="VDI에 대한 오해 세 가지" data-src="지디넷코리아(2025.3.28, 2026.11.5), 아이뉴스24(NIA 보고서 인용)">
     <h1 class="head">VDI에 대한 오해 세 가지</h1>
     <div class="body">
       <div class="grid g3">
