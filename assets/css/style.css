@@ -257,7 +257,7 @@ table.t.inc td.no{color:var(--muted);width:26px}table.t.inc td.u{font-weight:800
 table.t.inc{font-size:19px}table.t.inc td{padding:8px 6px}table.t.inc th{font-size:16px}
 
 /* 기사 캡처 이미지 (2번 장) */
-.newsclip{position:absolute;right:96px;top:112px;width:700px;margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.35);z-index:3}
+.newsclip{position:absolute;right:96px;top:60px;width:640px;margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.35);z-index:3}
 .newsclip img{display:block;width:100%}
 .newsclip[data-step]{opacity:0;transform:translateY(-40px);transition:opacity .6s,transform .6s}
 .newsclip[data-step].in{opacity:1;transform:none}
